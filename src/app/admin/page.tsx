@@ -378,9 +378,9 @@ export default function AdminMainPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.04 }}
             >
-              <div className="group rounded-2xl bg-white border-2 border-white hover:border-blue-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex">
+              <div className="group rounded-2xl bg-white border-2 border-white hover:border-blue-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col md:flex-row">
                 {/* 이미지 영역 */}
-                <Link href={`/admin/${t.id}`} className="w-36 shrink-0 bg-slate-100 relative block">
+                <Link href={`/admin/${t.id}`} className="w-full h-44 md:w-36 md:h-auto shrink-0 bg-slate-100 relative block">
                   {t.thumbnailUrl ? (
                     <Image src={t.thumbnailUrl} alt={t.name} fill className="object-cover" />
                   ) : (
@@ -391,8 +391,9 @@ export default function AdminMainPage() {
                 </Link>
 
                 {/* 콘텐츠 */}
-                <div className="flex-1 min-w-0 p-5 flex items-center gap-4">
+                <div className="flex-1 min-w-0 p-5 flex flex-col gap-2.5">
                   <Link href={`/admin/${t.id}`} className="flex-1 min-w-0 block">
+                    {/* 상태 · 공개여부 · PIN · 공유 한 줄 */}
                     <div className="flex items-center gap-2 mb-1.5">
                       <Badge className={cn("text-[10px] font-black border rounded-lg px-2 py-0.5 leading-none", STATUS_STYLE[t.status])}>
                         <span className={cn("h-1.5 w-1.5 rounded-full mr-1 inline-block", STATUS_DOT[t.status])} />
@@ -409,6 +410,24 @@ export default function AdminMainPage() {
                           공개
                         </span>
                       )}
+                      <div className="ml-auto flex items-center gap-2">
+                        {t.isPrivate && t.pin && (
+                          <span className="flex items-center gap-1 text-[10px] font-black bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded-lg tracking-widest">
+                            PIN {t.pin}
+                          </span>
+                        )}
+                        <button
+                          onClick={(e) => handleCopyLink(e, t.id)}
+                          className={cn(
+                            "flex items-center justify-center h-7 w-7 rounded-lg border-2 transition-all",
+                            copiedId === t.id
+                              ? "border-emerald-200 bg-emerald-50 text-emerald-500"
+                              : "border-slate-200 bg-white text-slate-400 hover:border-blue-300 hover:text-blue-500 hover:bg-blue-50"
+                          )}
+                        >
+                          {copiedId === t.id ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+                        </button>
+                      </div>
                     </div>
                     <h2 className="font-black text-slate-900 text-base truncate">{t.name}</h2>
                     {t.description && (
@@ -444,33 +463,6 @@ export default function AdminMainPage() {
                       </div>
                     )}
                   </Link>
-
-                  {/* 우측 액션 영역 */}
-                  <div className="flex flex-col items-end gap-2 shrink-0">
-                    {/* 공유 버튼 */}
-                    <button
-                      onClick={(e) => handleCopyLink(e, t.id)}
-                      className={cn(
-                        "flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 text-xs font-black transition-all",
-                        copiedId === t.id
-                          ? "border-emerald-200 bg-emerald-50 text-emerald-600"
-                          : "border-slate-100 bg-white text-slate-500 hover:border-blue-200 hover:text-blue-600"
-                      )}
-                    >
-                      {copiedId === t.id ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
-                      {copiedId === t.id ? "복사됨" : "링크 공유"}
-                    </button>
-
-                    {/* PIN 표시 */}
-                    {t.isPrivate && t.pin && (
-                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border-2 border-blue-100">
-                        <Lock className="h-3 w-3 text-blue-400" />
-                        <span className="text-xs font-black text-blue-600 tracking-widest">{t.pin}</span>
-                      </div>
-                    )}
-
-                    <ChevronRight className="h-5 w-5 text-slate-300 group-hover:text-blue-400 transition-colors mt-1" />
-                  </div>
                 </div>
               </div>
             </motion.div>

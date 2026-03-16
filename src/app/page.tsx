@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Trophy, Zap, Shield, ChevronRight, Play, Star, Target, Sparkles } from "lucide-react";
+import { Trophy, Zap, ChevronRight, Target, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -40,18 +40,13 @@ export default function Home() {
             </p>
             
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link 
-                href="/admin" 
+              <Link
+                href="/login"
                 className="group relative flex h-14 items-center justify-center rounded-xl bg-blue-600 px-8 text-lg font-black text-white shadow-lg transition-all hover:bg-blue-500 hover:scale-[1.03] active:scale-95"
               >
                 지금 참가하기
                 <ChevronRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
-              
-              <button className="flex h-14 items-center justify-center rounded-xl bg-white border-2 border-slate-100 px-8 text-lg font-black text-slate-900 transition-all hover:bg-slate-50 group shadow-sm">
-                <Play className="mr-2 h-5 w-5 fill-blue-600 text-blue-600" />
-                튜토리얼
-              </button>
             </div>
           </motion.div>
 

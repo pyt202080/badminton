@@ -51,7 +51,7 @@ export default function LoginPage() {
   }, [loading, selected, router]);
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] w-full flex items-center justify-center overflow-hidden bg-[#F8FAFC] py-12 px-4">
+    <div className="relative min-h-[calc(100vh-4rem)] w-full flex items-start justify-center overflow-hidden bg-[#F8FAFC] pt-10 pb-12 px-4">
       {/* Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-400/10 blur-[120px]" />
@@ -83,27 +83,23 @@ export default function LoginPage() {
               <p className="text-xs font-bold text-slate-400 text-center mb-5">
                 어떤 역할로 로그인하시나요?
               </p>
-              <div className="grid grid-cols-2 gap-5">
+              <div className="flex flex-col gap-4">
                 {ROLES.map((r) => (
                   <motion.button
                     key={String(r.id)}
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => setRole(r.id)}
-                    className="group relative flex flex-col items-center gap-3 rounded-3xl border-2 border-slate-100 bg-white pt-6 pb-7 px-6 text-center transition-all hover:border-slate-200 hover:shadow-lg shadow-sm overflow-hidden"
+                    className="group relative flex flex-row items-center gap-4 rounded-3xl border-2 border-slate-100 bg-white px-5 py-4 text-left transition-all hover:border-slate-200 hover:shadow-lg shadow-sm overflow-hidden"
                   >
-                    <div className="relative w-36 h-36">
+                    <div className="relative w-20 h-20 shrink-0">
                       <Image src={r.image} alt={r.label} fill className="object-contain drop-shadow-lg" />
                     </div>
-                    <div>
-                      <p className="text-2xl font-black text-slate-900">{r.label}</p>
-                      <p className="mt-1.5 text-sm text-slate-400 font-medium leading-relaxed whitespace-pre-line">
-                        {r.desc}
-                      </p>
+                    <div className="flex-1 min-w-0 flex items-center gap-3">
+                      <p className="text-xl font-black text-slate-900 shrink-0">{r.label}</p>
+                      <p className="text-sm text-slate-400 font-medium truncate">{r.desc.replace('\n', ' ')}</p>
                     </div>
-                    <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ArrowRight className="h-4 w-4 text-slate-300" />
-                    </div>
+                    <ArrowRight className="h-4 w-4 text-slate-300 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </motion.button>
                 ))}
               </div>

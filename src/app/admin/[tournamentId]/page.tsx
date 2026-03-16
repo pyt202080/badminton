@@ -457,57 +457,55 @@ export default function AdminDashboard() {
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 bg-[#F8FAFC] min-h-screen text-slate-900">
       {/* 관리자 프로필 & 대회명 & 핵심 지표 */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-6 rounded-xl border-2 border-white bg-white shadow-sm overflow-hidden relative">
-        <div className="flex items-center gap-6">
-            <div className="relative">
-                <div className="w-16 h-16 rounded-full bg-slate-100 border-2 border-white overflow-hidden flex items-center justify-center">
-                    <UserCircle className="w-16 h-16 text-slate-300" />
-                </div>
-                <div className={`absolute -bottom-1 -right-1 bg-yellow-400 text-yellow-900 text-[12px] md:text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm border uppercase`}>
-                    관리자
-                </div>
-            </div>
-            <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                    <h1 className="text-xl font-black tracking-tighter uppercase whitespace-nowrap">{tournamentName}</h1>
-                    <Badge className="bg-emerald-500 text-white text-[12px] md:text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse inline-block" />
-                      진행중
-                    </Badge>
-                </div>
-                <div className="flex items-center gap-4">
-                    <div className="flex items-center gap-1.5 text-slate-400">
-                        <MapPin className="h-3.5 w-3.5" />
-                        <span className="text-[12px] md:text-[10px] font-black">마곡 실내 체육관</span>
-                    </div>
-                    <div className="w-1 h-1 rounded-full bg-slate-200"></div>
-                    <div className="flex items-center gap-4">
-                        <div className="flex items-baseline gap-1.5">
-                            <span className="text-[12px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">참가팀</span>
-                            <span className="text-xs md:text-[12px] font-black text-slate-900 leading-none">124</span>
-                        </div>
-                        <div className="flex items-baseline gap-1.5">
-                            <span className="text-[12px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">진행 경기</span>
-                            <span className="text-xs md:text-[12px] font-black text-slate-900 leading-none">156 / 320</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div className="flex items-start gap-4 p-4 md:p-6 rounded-xl border-2 border-white bg-white shadow-sm overflow-hidden relative">
+        {/* 아바타 - PC만 표시 */}
+        <div className="relative shrink-0 hidden md:block">
+          <div className="w-16 h-16 rounded-full bg-slate-100 border-2 border-white overflow-hidden flex items-center justify-center">
+            <UserCircle className="w-16 h-16 text-slate-300" />
+          </div>
+          <div className="absolute -bottom-1 -right-1 bg-yellow-400 text-yellow-900 text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm border uppercase">
+            관리자
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
-            {/* PIN 번호 (PIN 대회일 경우) */}
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 border-2 border-blue-100">
-                <Lock className="h-3.5 w-3.5 text-blue-400" />
-                <div>
-                    <p className="text-[9px] font-black text-blue-400 uppercase tracking-widest leading-none mb-0.5">PIN 번호</p>
-                    <p className="text-sm font-black text-blue-700 tracking-[0.2em]">482910</p>
-                </div>
+        {/* 대회 정보 */}
+        <div className="flex-1 min-w-0 flex flex-col gap-1.5">
+          {/* 1줄: 상태 · 공개여부 · PIN · 공유 */}
+          <div className="flex items-center gap-2">
+            <Badge className="bg-emerald-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg flex items-center gap-1 shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse inline-block" />
+              진행중
+            </Badge>
+            <span className="flex items-center gap-1 text-[10px] font-black bg-slate-100 text-slate-500 border border-slate-200 px-2 py-0.5 rounded-lg shrink-0">
+              <Lock className="h-2.5 w-2.5" />
+              PIN 대회
+            </span>
+            <div className="ml-auto flex items-center gap-2">
+              <span className="flex items-center gap-1 text-[10px] font-black bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded-lg tracking-widest">
+                PIN 482910
+              </span>
+              <button className="flex items-center justify-center h-7 w-7 rounded-lg border-2 border-slate-200 bg-white text-slate-400 hover:border-blue-300 hover:text-blue-500 hover:bg-blue-50 transition-all">
+                <Share2 className="h-3.5 w-3.5" />
+              </button>
             </div>
-            <Button variant="outline" className="h-11 px-4 rounded-xl border-2 border-slate-100 font-black text-[11px] hover:bg-slate-50 transition-all active:scale-95 flex items-center gap-2">
-                <Share2 className="h-3.5 w-3.5 text-blue-500" />
-                대회 링크 공유
-            </Button>
+          </div>
+          {/* 2줄: 대회명 */}
+          <h1 className="text-lg md:text-xl font-black tracking-tighter">{tournamentName}</h1>
+          {/* 3줄: 메타 정보 */}
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="flex items-center gap-1 text-xs text-slate-500 font-bold">
+              <MapPin className="h-3 w-3" />
+              마곡 실내 체육관
+            </span>
+            <span className="flex items-center gap-1 text-xs text-slate-500 font-bold">
+              <Users className="h-3 w-3" />
+              참가팀 124
+            </span>
+            <span className="flex items-center gap-1 text-xs text-slate-500 font-bold">
+              <Activity className="h-3 w-3" />
+              진행 경기 156 / 320
+            </span>
+          </div>
         </div>
       </div>
 
@@ -768,7 +766,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* 테이블 */}
-            <div className="rounded-xl border-2 border-white bg-white shadow-sm overflow-hidden">
+            <div className="rounded-xl border-2 border-white bg-white shadow-sm overflow-clip">
             <div className="overflow-y-auto" style={{ maxHeight: "400px" }}>
               {(() => {
                 const filtered = participants.filter(p => {
@@ -778,13 +776,13 @@ export default function AdminDashboard() {
                 });
                 return (
                   <Table>
-                    <TableHeader className="bg-slate-50 border-b border-slate-100 sticky top-0 z-10">
+                    <TableHeader>
                       <TableRow className="hover:bg-transparent">
-                        <TableHead className="text-[11px] font-black text-slate-400 uppercase py-3 pl-4">선수명</TableHead>
-                        <TableHead className="text-[11px] font-black text-slate-400 uppercase py-3 px-4">급수</TableHead>
-                        <TableHead className="text-[11px] font-black text-slate-400 uppercase py-3 px-4 text-center">총 전적</TableHead>
-                        <TableHead className="text-[11px] font-black text-slate-400 uppercase py-3 px-4 text-center">최고 순위</TableHead>
-                        <TableHead className="text-[11px] font-black text-slate-400 uppercase py-3 pr-4 text-right">대회 진행</TableHead>
+                        <TableHead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-100 text-[11px] font-black text-slate-400 uppercase py-3 pl-4">선수명</TableHead>
+                        <TableHead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-100 text-[11px] font-black text-slate-400 uppercase py-3 px-4">급수</TableHead>
+                        <TableHead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-100 text-[11px] font-black text-slate-400 uppercase py-3 px-4 text-center">총 전적</TableHead>
+                        <TableHead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-100 text-[11px] font-black text-slate-400 uppercase py-3 px-4 text-center">최고 순위</TableHead>
+                        <TableHead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-100 text-[11px] font-black text-slate-400 uppercase py-3 pr-4 text-right">대회 진행</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
