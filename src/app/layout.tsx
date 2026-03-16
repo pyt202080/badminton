@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Badminturn | 배드민턴 대회 관리 솔루션",
+  title: "우리만의 대회! | 배드민턴 대회 관리 솔루션",
   description: "배드민턴 소모임 및 대회를 위한 스마트 관리 시스템",
 };
 

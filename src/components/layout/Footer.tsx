@@ -7,10 +7,10 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-2 font-bold text-xl text-primary">
             <Trophy className="h-5 w-5" />
-            <span>Badminturn</span>
+            <span>우리만의 대회!</span>
           </div>
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Badminturn. All rights reserved.
+            &copy; {new Date().getFullYear()} 우리만의 대회!. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-sm text-muted-foreground hover:text-primary">개인정보처리방침</a>
